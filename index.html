@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MitoNourish by MitoNourish by RD Science™ — Leaders in Trichology</title>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;
+  --navy-mid:#0f2460;
+  --royal:#4169e1;
+  --royal-h:#3155c4;
+  --royal-lt:#6495ed;
+  --royal-pale:#eff4ff;
+  --royal-100:#dbeafe;
+  --gold:#f59e0b;
+  --cream:#f8f9ff;
+  --text:#1e293b;
+  --muted:#64748b;
+  --border:rgba(65,105,225,0.12);
+  --shadow-sm:0 2px 8px rgba(65,105,225,0.08);
+  --shadow-md:0 8px 28px rgba(65,105,225,0.14);
+  --shadow-lg:0 20px 64px rgba(65,105,225,0.18);
+  --r:16px;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ── Keyframes ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-22px) rotate(2deg)}}
+@keyframes pulseGold{0%{box-shadow:0 0 0 0 rgba(245,158,11,.5)}70%{box-shadow:0 0 0 8px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+@keyframes slideRight{from{transform:translateX(110%)}to{transform:translateX(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.94) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* ── Scroll reveal ── */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+.rv-scale{opacity:0;transform:scale(.95);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.rv-scale.vis{opacity:1;transform:scale(1)}
+
+/* Hero staggered load */
+.ha1{animation:fadeUp .75s var(--ease) .1s both}
+.ha2{animation:fadeUp .75s var(--ease) .25s both}
+.ha3{animation:fadeUp .75s var(--ease) .4s both}
+.ha4{animation:fadeUp .75s var(--ease) .55s both}
+.ha5{animation:fadeUp .75s var(--ease) .7s both}
+
+/* ── Nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;transition:all .4s var(--ease)}
+nav.scrolled{background:rgba(255,255,255,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);height:64px}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.nav-logo-text{font-size:1.25rem;font-weight:800;letter-spacing:-.5px;transition:color .3s}
+.nav-logo-sub{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;transition:color .3s}
+nav.scrolled .nav-logo-text{color:var(--royal)}
+nav.scrolled .nav-logo-sub{color:var(--muted)}
+nav:not(.scrolled) .nav-logo-text{color:black}
+nav:not(.scrolled) .nav-logo-sub{color:rgba(0,0,0,.5)}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{text-decoration:none;font-size:.875rem;font-weight:500;cursor:pointer;transition:color .25s;position:relative;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--royal);border-radius:2px;transform:scaleX(0);transition:transform .25s var(--ease)}
+.nav-links a:hover::after,.nav-links a.act::after{transform:scaleX(1)}
+nav.scrolled .nav-links a{color:var(--text)}
+nav.scrolled .nav-links a:hover,nav.scrolled .nav-links a.act{color:var(--royal)}
+nav:not(.scrolled) .nav-links a{color:rgba(0,0,0,.8)}
+nav:not(.scrolled) .nav-links a:hover,nav:not(.scrolled) .nav-links a.act{color:black}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-cart{position:relative;background:none;border:none;cursor:pointer;font-size:1.2rem;padding:8px;border-radius:50%;transition:background .25s}
+nav.scrolled .nav-cart:hover{background:var(--royal-pale)}
+nav:not(.scrolled) .nav-cart:hover{background:rgba(255,255,255,.1)}
+.cart-badge{position:absolute;top:2px;right:2px;background:var(--gold);color:white;width:18px;height:18px;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;animation:pulseGold 2s ease infinite}
+.nav-cta{background:var(--royal);color:white;border:none;padding:10px 22px;border-radius:28px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .25s}
+.nav-cta:hover{background:var(--royal-h);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+nav:not(.scrolled) .nav-cta{background:rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.2);color:black}
+nav:not(.scrolled) .nav-cta:hover{background:rgba(0,0,0,.15)}
+
+/* ── Cart Drawer ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(10,22,40,.55);z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(5px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:95vw;background:white;z-index:1001;transform:translateX(110%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-16px 0 56px rgba(65,105,225,.14)}
+.cart-drawer.open{transform:translateX(0)}
+.cart-hdr{padding:22px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-hdr h3{font-size:1rem;font-weight:700}
+.cart-x{background:var(--cream);border:none;cursor:pointer;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:background .2s;color:var(--text)}
+.cart-x:hover{background:var(--royal-pale);color:var(--royal)}
+.cart-body{flex:1;overflow-y:auto;padding:20px 28px}
+.cart-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:200px;color:var(--muted);gap:10px;text-align:center}
+.cart-empty-ico{font-size:2.8rem;opacity:.35}
+.cart-item{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);animation:fadeUp .3s ease both}
+.cart-item-img{width:68px;height:68px;border-radius:12px;background:var(--royal-pale);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-name{font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-item-price{font-size:.95rem;font-weight:800;color:var(--royal)}
+.cart-item-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.qty-wrap{display:flex;align-items:center;gap:8px}
+.qty-btn{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border);background:none;cursor:pointer;font-size:.95rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--royal);transition:all .2s}
+.qty-btn:hover{background:var(--royal);color:white;border-color:var(--royal)}
+.qty-val{font-size:.88rem;font-weight:600;min-width:18px;text-align:center}
+.cart-rm{background:none;border:none;cursor:pointer;color:var(--muted);font-size:.75rem;transition:color .2s}
+.cart-rm:hover{color:#ef4444}
+.cart-ftr{padding:22px 28px;border-top:1px solid var(--border)}
+.cart-sub{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.cart-sub span:first-child{font-size:.85rem;color:var(--muted)}
+.cart-sub span:last-child{font-size:1.2rem;font-weight:900;color:var(--text)}
+.cart-checkout{width:100%;padding:14px;border-radius:28px;background:var(--royal);color:white;border:none;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .25s;margin-bottom:10px}
+.cart-checkout:hover{background:var(--royal-h);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.cart-cont{width:100%;padding:11px;border-radius:28px;background:none;color:var(--royal);border:1.5px solid var(--border);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .25s}
+.cart-cont:hover{border-color:var(--royal);background:var(--royal-pale)}
+
+/* ── Toast ── */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:white;padding:13px 24px;border-radius:40px;font-size:.88rem;font-weight:500;z-index:2000;border-left:3px solid var(--royal-lt);transition:transform .35s cubic-bezier(.34,1.56,.64,1),opacity .35s ease;opacity:0;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ── Pages ── */
+.page{min-height:100vh;padding-top:72px;animation:fadeIn .4s ease both}
+
+/* ── Hero ── */
+.hero{min-height:calc(100vh - 72px);display:flex;align-items:center;background:linear-gradient(135deg,#0a1628 0%,#0f2460 50%,#2040a8 100%);position:relative;overflow:hidden;padding:60px 8%}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 72% 50%,rgba(65,105,225,.22) 0%,transparent 68%)}
+.hero-orb{position:absolute;border-radius:50%;background:rgba(255,255,255,.025);animation:float 9s ease-in-out infinite}
+.hero-content{position:relative;z-index:1;max-width:680px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.9);padding:7px 18px;border-radius:24px;font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px}
+.hero-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;flex-shrink:0}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4.5vw,3.6rem);color:white;line-height:1.1;font-weight:800;margin-bottom:16px}
+.hero h1 em{color:var(--royal-lt);font-style:normal}
+.hero-desc{color:rgba(255,255,255,.7);font-size:1rem;line-height:1.7;margin-bottom:28px;max-width:520px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.btn-primary{background:white;color:var(--royal);padding:13px 28px;border-radius:32px;font-weight:700;font-size:.93rem;cursor:pointer;border:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,.28)}
+.btn-ghost{background:transparent;color:white;padding:13px 28px;border-radius:32px;font-weight:600;font-size:.93rem;cursor:pointer;border:1.5px solid rgba(255,255,255,.35);transition:all .25s}
+.btn-ghost:hover{border-color:white;background:rgba(255,255,255,.1)}
+.hero-stats{display:flex;gap:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1)}
+.stat-item{color:white}
+.stat-num{font-size:1.9rem;font-weight:900;display:block;font-family:'Playfair Display',serif}
+.stat-label{font-size:.7rem;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+
+/* ── Marquee ── */
+.mq-bar{background:var(--royal);color:white;padding:15px 0;overflow:hidden}
+.mq-inner{display:flex;white-space:nowrap;animation:marquee 24s linear infinite}
+.mq-inner:hover{animation-play-state:paused}
+.mq-item{display:inline-flex;align-items:center;gap:26px;padding:0 26px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.92}
+.mq-sep{opacity:.3;font-size:.55rem}
+
+/* ── Section ── */
+.section{padding:92px 8%}
+.sec-tag{color:var(--royal);font-size:.73rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.sec-tag::before{content:'';width:22px;height:2px;background:var(--royal);display:inline-block;border-radius:2px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.7rem);font-weight:800;color:var(--text);margin-bottom:16px;line-height:1.2}
+.sec-sub{color:var(--muted);font-size:1.02rem;max-width:540px;line-height:1.75}
+
+/* ── Feature cards ── */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:60px}
+.feat-card{background:white;border-radius:var(--r);padding:34px 26px;border:1px solid var(--border);transition:all .3s;position:relative;overflow:hidden}
+.feat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--royal),var(--royal-lt));transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.feat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(65,105,225,.2)}
+.feat-card:hover::after{transform:scaleX(1)}
+.feat-ico{width:54px;height:54px;background:var(--royal-pale);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;margin-bottom:20px;transition:background .3s}
+.feat-card:hover .feat-ico{background:var(--royal)}
+.feat-card h3{font-size:1.02rem;font-weight:700;margin-bottom:9px;color:var(--text)}
+.feat-card p{color:var(--muted);line-height:1.65;font-size:.9rem}
+
+/* ── Products ── */
+.prods-section{background:white}
+.prods-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:52px}
+.prod-card{border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .3s;border:1px solid var(--border);background:var(--cream)}
+.prod-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.prod-img{height:205px;background:linear-gradient(135deg,var(--royal-pale),var(--royal-100));display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.prod-img img{width:100%;height:100%;object-fit:contain;padding:20px;transition:transform .4s}
+.prod-card:hover .prod-img img{transform:scale(1.04)}
+.prod-badge{position:absolute;top:13px;left:13px;background:var(--royal);color:white;font-size:.66rem;padding:4px 10px;border-radius:12px;font-weight:700}
+.prod-info{padding:19px}
+.prod-name{font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:5px}
+.prod-desc{font-size:.8rem;color:var(--muted);line-height:1.5;margin-bottom:15px}
+.prod-footer{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-size:1.08rem;font-weight:800;color:var(--royal)}
+.add-btn{background:var(--royal);color:white;border:none;padding:8px 16px;border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .2s}
+.add-btn:hover{background:var(--royal-h);transform:scale(1.05)}
+
+/* ── Testimonials ── */
+.testi-section{background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin-top:52px}
+.testi-card{background:white;border-radius:var(--r);padding:30px;border:1px solid var(--border);transition:all .3s}
+.testi-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.stars{color:var(--gold);font-size:.88rem;margin-bottom:14px;letter-spacing:2px}
+.testi-text{color:var(--text);line-height:1.75;margin-bottom:22px;font-size:.93rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:13px}
+.author-av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--royal),var(--royal-lt));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:.92rem;flex-shrink:0}
+.author-name{font-weight:700;font-size:.88rem;color:var(--text)}
+.author-tag{font-size:.74rem;color:var(--muted);margin-top:1px}
+
+/* ── CTA banner ── */
+.cta-banner{background:linear-gradient(135deg,var(--navy-mid),var(--royal));padding:84px 8%;text-align:center;color:white;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;top:-40%;right:-8%;width:480px;height:480px;border-radius:50%;background:rgba(255,255,255,.04)}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:800;margin-bottom:15px;position:relative}
+.cta-banner p{opacity:.8;font-size:1.02rem;margin-bottom:34px;max-width:460px;margin-left:auto;margin-right:auto;line-height:1.7;position:relative}
+
+/* ── Shop ── */
+.shop-hero{background:linear-gradient(135deg,var(--royal),var(--royal-lt));padding:76px 8% 60px;color:white}
+.shop-hero h1{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:800;margin-bottom:12px}
+.shop-hero p{opacity:.85;font-size:.98rem}
+.shop-ctrl{padding:24px 8%;background:white;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:100}
+.filter-grp{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.filter-lbl{font-size:.8rem;font-weight:600;color:var(--muted)}
+.filter-btn{background:var(--cream);border:1.5px solid var(--border);color:var(--text);padding:7px 17px;border-radius:24px;font-size:.8rem;cursor:pointer;transition:all .22s;font-weight:500}
+.filter-btn.act,.filter-btn:hover{background:var(--royal);color:white;border-color:var(--royal)}
+.results-ct{font-size:.8rem;color:var(--muted);font-weight:500}
+.shop-grid{padding:52px 8%;display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:26px}
+.shop-card{background:white;border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:all .3s;position:relative}
+.shop-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.shop-card-img{height:265px;background:linear-gradient(135deg,var(--royal-pale),var(--royal-100));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:pointer}
+.shop-card-img .emoji{font-size:5rem;transition:transform .4s var(--ease)}
+.shop-card:hover .shop-card-img .emoji{transform:scale(1.08)}
+.shop-card-img img{width:85%;height:85%;object-fit:contain;transition:transform .4s var(--ease)}
+.shop-card:hover .shop-card-img img{transform:scale(1.06)}
+.shop-badge{position:absolute;top:13px;left:13px;background:var(--royal);color:white;font-size:.66rem;padding:5px 11px;border-radius:12px;font-weight:700}
+.wish-btn{position:absolute;top:12px;right:12px;background:white;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-sm);transition:transform .2s;color:var(--muted)}
+.wish-btn:hover{transform:scale(1.18)}
+.wish-btn.active{color:#ef4444}
+.shop-card-body{padding:21px}
+.shop-cat{font-size:.7rem;color:var(--royal);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.shop-name{font-size:1.02rem;font-weight:700;color:var(--text);margin-bottom:7px;line-height:1.3}
+.shop-tl{font-size:.83rem;color:var(--muted);line-height:1.55;margin-bottom:13px}
+.ing-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:17px}
+.ing-tag{background:var(--royal-pale);color:var(--royal);font-size:.68rem;padding:3px 9px;border-radius:10px;font-weight:600}
+.shop-footer{display:flex;align-items:center;justify-content:space-between}
+.shop-price{display:flex;align-items:baseline;gap:6px}
+.shop-price-main{font-size:1.22rem;font-weight:800;color:var(--text)}
+.shop-price-orig{font-size:.83rem;color:var(--muted);text-decoration:line-through}
+.shop-add{background:var(--royal);color:white;border:none;padding:10px 19px;border-radius:22px;font-size:.83rem;font-weight:700;cursor:pointer;transition:all .22s;display:flex;align-items:center;gap:6px}
+.shop-add:hover{background:var(--royal-h);transform:scale(1.04);box-shadow:var(--shadow-md)}
+
+/* ── About ── */
+.about-hero{background:linear-gradient(135deg,var(--navy),#1a3080);padding:106px 8% 84px;color:white;text-align:center}
+.about-hero h1{font-family:'Playfair Display',serif;font-size:2.9rem;font-weight:800;margin-bottom:18px}
+.about-hero p{opacity:.75;font-size:1.07rem;max-width:560px;margin:0 auto;line-height:1.75}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;padding:92px 8%}
+.about-img-box{border-radius:24px;height:460px;overflow:hidden;position:relative;box-shadow:var(--shadow-lg)}
+.about-img-box img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.about-img-box::after{content:'Dr. Rachita Dhurat — Founder, MitoNourish by RD Science™';position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.72rem;font-weight:600;color:white;letter-spacing:1px;padding:32px 16px 14px;background:linear-gradient(to top,rgba(10,22,40,.75),transparent)}
+.about-img-ico{display:none}
+.about-content h2{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:800;color:var(--text);margin-bottom:18px;line-height:1.25}
+.about-content p{color:var(--muted);line-height:1.85;margin-bottom:18px;font-size:.95rem}
+.about-stats{display:flex;gap:26px;margin-top:32px;flex-wrap:wrap}
+.a-stat-num{font-size:1.9rem;font-weight:900;color:var(--royal);display:block;font-family:'Playfair Display',serif}
+.a-stat-lbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:1px}
+.pillars-sec{background:var(--navy);padding:84px 8%}
+.pillars-sec h2{font-family:'Playfair Display',serif;color:white;font-size:2.1rem;font-weight:800;text-align:center;margin-bottom:52px}
+.pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pillar{text-align:center;padding:34px 20px;background:rgba(255,255,255,.04);border-radius:18px;border:1px solid rgba(255,255,255,.07);transition:all .3s}
+.pillar:hover{background:rgba(65,105,225,.15);border-color:rgba(65,105,225,.35);transform:translateY(-4px)}
+.pillar-ico{font-size:2.1rem;margin-bottom:13px}
+.pillar h3{color:white;font-size:.92rem;font-weight:700;margin-bottom:9px}
+.pillar p{color:rgba(255,255,255,.42);font-size:.8rem;line-height:1.65}
+.quote-sec{background:var(--royal-pale);padding:92px 8%;text-align:center}
+.quote-mark{font-size:5rem;color:var(--royal);opacity:.2;line-height:.6;margin-bottom:18px;font-family:Georgia,serif}
+.quote-body{font-size:1.25rem;font-weight:400;color:var(--text);max-width:800px;margin:0 auto;line-height:1.8;font-style:italic}
+.quote-cite{display:block;margin-top:28px;color:var(--royal);font-weight:700;font-size:.92rem;font-style:normal}
+
+/* ── Science ── */
+.sci-hero{background:var(--navy);padding:106px 8% 84px;color:white;text-align:center}
+.sci-hero h1{font-family:'Playfair Display',serif;font-size:2.9rem;font-weight:800;margin-bottom:18px}
+.sci-hero h1 em{color:var(--royal-lt);font-style:normal}
+.sci-hero p{opacity:.65;font-size:1.02rem;max-width:560px;margin:0 auto;line-height:1.75}
+.sci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:52px}
+.sci-card{border-radius:18px;padding:34px;border:1.5px solid var(--border);transition:all .3s;background:var(--cream)}
+.sci-card:hover{border-color:var(--royal);box-shadow:var(--shadow-md);transform:translateY(-4px)}
+.sci-num{font-size:3.5rem;font-weight:900;color:var(--royal);opacity:.1;line-height:1;margin-bottom:13px;font-family:'Playfair Display',serif}
+.sci-card h3{font-size:1.07rem;font-weight:700;color:var(--text);margin-bottom:11px}
+.sci-card p{color:var(--muted);line-height:1.75;font-size:.91rem}
+.pathway-sec{background:var(--navy);padding:84px 8%}
+.pathway-sec h2{font-family:'Playfair Display',serif;color:white;font-size:2.1rem;font-weight:800;text-align:center;margin-bottom:52px}
+.pathway{display:flex;align-items:stretch;flex-wrap:wrap;justify-content:center}
+.pathway-step{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:26px 20px;text-align:center;flex:1;min-width:130px;max-width:185px;transition:all .3s}
+.pathway-step:hover{background:rgba(65,105,225,.18);border-color:rgba(65,105,225,.5)}
+.pathway-step.rd-step{border-color:rgba(65,105,225,.45);background:rgba(65,105,225,.14)}
+.pathway-ico{font-size:1.9rem;margin-bottom:11px}
+.pathway-step h4{color:white;font-size:.86rem;font-weight:700;margin-bottom:7px}
+.pathway-step p{color:rgba(255,255,255,.42);font-size:.75rem;line-height:1.55}
+.pathway-arr{color:rgba(255,255,255,.2);font-size:1.3rem;padding:0 8px;display:flex;align-items:center;flex-shrink:0}
+
+/* ── Modal ── */
+.modal-ov{position:fixed;inset:0;background:rgba(10,22,40,.65);z-index:1500;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(7px)}
+.modal-ov.open{opacity:1;pointer-events:all}
+.modal{background:white;border-radius:26px;max-width:880px;width:100%;max-height:90vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;transform:scale(.94) translateY(18px);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.modal-ov.open .modal{transform:scale(1) translateY(0)}
+.modal-img{background:linear-gradient(135deg,var(--royal-pale),var(--royal-100));display:flex;align-items:center;justify-content:center;padding:44px 32px;min-height:340px;border-radius:26px 0 0 26px}
+.modal-img span{font-size:7rem}
+.modal-img img{width:100%;max-width:230px;object-fit:contain}
+.modal-body{padding:40px 36px;overflow-y:auto;position:relative}
+.modal-x{position:absolute;top:16px;right:16px;background:var(--cream);border:none;cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:background .2s;color:var(--text)}
+.modal-x:hover{background:var(--royal-pale);color:var(--royal)}
+.modal-cat{color:var(--royal);font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}
+.modal-name{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:800;color:var(--text);margin-bottom:7px;line-height:1.25}
+.modal-tl{color:var(--muted);font-style:italic;margin-bottom:17px;font-size:.93rem}
+.modal-price{font-size:1.45rem;font-weight:900;color:var(--royal);margin-bottom:20px}
+.modal-how{background:var(--royal-pale);border-radius:13px;padding:16px 18px;margin-bottom:20px;border-left:3px solid var(--royal)}
+.modal-how h4{font-size:.74rem;font-weight:700;color:var(--royal);margin-bottom:7px;text-transform:uppercase;letter-spacing:1px}
+.modal-how p{font-size:.86rem;color:var(--text);line-height:1.65}
+.modal-desc{color:var(--muted);line-height:1.8;margin-bottom:20px;font-size:.91rem}
+.modal-feats h4{font-size:.74rem;font-weight:700;color:var(--text);margin-bottom:11px;text-transform:uppercase;letter-spacing:1px}
+.modal-feat{display:flex;align-items:flex-start;gap:9px;margin-bottom:8px;color:var(--muted);font-size:.86rem;line-height:1.5}
+.modal-feat::before{content:'✓';color:var(--royal);font-weight:800;flex-shrink:0}
+.modal-add{width:100%;background:var(--royal);color:white;border:none;padding:15px;border-radius:26px;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .25s;margin-top:22px;margin-bottom:9px}
+.modal-add:hover{background:var(--royal-h);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.modal-disc{text-align:center;font-size:.73rem;color:var(--muted)}
+
+/* ── Footer ── */
+footer{background:var(--navy);color:rgba(255,255,255,.42);padding:68px 8% 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:52px}
+.footer-brand h3{color:white;font-size:1.35rem;font-weight:800;margin-bottom:11px}
+.footer-brand p{line-height:1.75;font-size:.86rem;max-width:260px;margin-bottom:22px}
+.footer-social{display:flex;gap:11px}
+.soc-btn{width:36px;height:36px;background:rgba(255,255,255,.07);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.95rem;transition:all .25s;border:1px solid rgba(255,255,255,.05)}
+.soc-btn:hover{background:var(--royal);border-color:var(--royal);transform:translateY(-2px)}
+.footer-col h4{color:rgba(255,255,255,.78);font-size:.82rem;font-weight:700;margin-bottom:17px;text-transform:uppercase;letter-spacing:1px}
+.footer-col a{display:block;color:rgba(255,255,255,.38);text-decoration:none;font-size:.84rem;margin-bottom:10px;cursor:pointer;transition:color .2s}
+.footer-col a:hover{color:rgba(255,255,255,.85)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.78rem}
+
+/* ── Hamburger ── */
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;border-radius:8px;transition:background .2s;width:40px;height:40px}
+nav.scrolled .hamburger:hover{background:var(--royal-pale)}
+nav:not(.scrolled) .hamburger:hover{background:rgba(255,255,255,.1)}
+.hamburger span{display:block;width:22px;height:2px;border-radius:2px;transition:transform .3s var(--ease),opacity .3s var(--ease),background .3s}
+nav.scrolled .hamburger span{background:var(--text)}
+nav:not(.scrolled) .hamburger span{background:black}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── Mobile Menu ── */
+.mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);z-index:850;transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.4,0,.2,1),visibility 0s linear .38s;padding:92px 8% 40px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.mobile-menu.open{transform:translateX(0);visibility:visible;backdrop-filter:blur(20px);transition:transform .38s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
+.mobile-link{display:block;padding:16px 0;font-size:1.15rem;font-weight:600;color:var(--text);border-bottom:1px solid var(--border);cursor:pointer;transition:color .2s,padding-left .2s;text-decoration:none}
+.mobile-link:hover,.mobile-link.act{color:var(--royal);padding-left:8px}
+.mobile-link:last-of-type{border-bottom:none}
+.mobile-cta{margin-top:28px;background:var(--royal);color:white;border:none;padding:15px;border-radius:32px;font-size:.97rem;font-weight:700;cursor:pointer;transition:all .25s;text-align:center;width:100%}
+.mobile-cta:hover{background:var(--royal-h);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+
+/* ── Responsive ── */
+@media(max-width:1024px){.pillars-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:44px}.about-img-box{height:300px}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}nav{padding:0 5%}.hero-stats{flex-direction:column;gap:18px}.modal{grid-template-columns:1fr}.modal-img{min-height:180px;border-radius:26px 26px 0 0;padding:28px}.pathway{flex-direction:column;align-items:center}.pathway-arr{transform:rotate(90deg)}.section{padding:68px 5%}.hero{padding:0 5%}}
+@media(max-width:480px){.pillars-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.hero h1{font-size:2.2rem}.cart-drawer{width:100vw}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ── Data ── */
+const PRODUCTS = [
+  { id:1, name:"Mitoroot™ Energy Tablet", category:"Nutraceutical", type:"tablet",
+    tagline:"India's First Mitochondria-Targeted Hair Nutraceutical",
+    price:1499, origPrice:1799, badge:"Best Seller",
+    desc:"A science-driven formula to arrest hair shedding by targeting mitochondrial dysfunction, oxidative stress, and neurogenic triggers that conventional treatments miss.",
+    ingredients:["L-Carnitine","Bacopa","Curcumin","Zinc","Resveratrol"],
+    how:"1 tablet twice daily. No dose on Sundays. Use as advised by a dermatologist.",
+    features:["India's first mitochondria-targeted hair nutraceutical","Arrests hair shedding across diffuse and patterned loss","Addresses oxidative stress and neurogenic shedding","Non-hormonal — suitable for long-term use","Compatible with medical hair-loss treatments"],
+    emoji:"💊", img:"MitoRootBoost.jpg" },
+  { id:2, name:"Scalp Microbiome Shampoo", category:"Scalp Care", type:"topical",
+    tagline:"Dermatologist-Designed Microbiome-Conscious Cleansing",
+    price:899, origPrice:1099, badge:"Dermatologist Pick",
+    desc:"A gentle, microbiome-conscious cleanser developed to support the scalp environment in individuals experiencing hair thinning, sensitive or treated scalps.",
+    ingredients:["Prebiotic Complex","Microbiome-Safe Surfactants","Scalp Barrier Support"],
+    how:"Dilute 10ml shampoo in 30–40ml water. Apply to wet scalp, massage gently, rinse thoroughly.",
+    features:["Designed for the scalp microbiome — not just hair","Dermatologist-formulated non-irritating cleansing system","Safe for color, keratin & botox-treated hair","Suitable for long-term daily use","Compatible with medical hair-loss treatments"],
+    emoji:"🧴", img:"MicrobiomeShampoo.jpg" },
+  { id:3, name:"Root Revival Elixir", category:"Scalp Treatment", type:"topical",
+    tagline:"Stopping Hair Shedding at Its Energy Source",
+    price:1199, origPrice:1499, badge:"New",
+    desc:"A clinically inspired scalp oil combining mitochondria-targeted botanicals — Ginseng, Brahmi, and Rosemary — to energise follicles and reduce shedding.",
+    ingredients:["Ginseng","Brahmi","Rosemary","No Parabens"],
+    how:"Apply to scalp 3–4 times a week. Massage gently and leave on before washing.",
+    features:["Targets follicular energy at the mitochondrial level","Ginseng supports follicular energy and growth signalling","Brahmi reduces stress-induced telogen shedding","Rosemary promotes scalp microcirculation","Free from parabens and silicones"],
+    emoji:"🌿", img:null },
+  { id:4, name:"R3 Night Scalp Serum", category:"Night Treatment", type:"serum",
+    tagline:"Night Repair for Hair at the Mitochondrial Level",
+    price:1699, origPrice:1999, badge:"Premium",
+    desc:"A lightweight, non-sticky night serum formulated with premium actives — AnaGain®, Hairiline®, Copper Tripeptide — to support follicular repair while you sleep.",
+    ingredients:["Hairiline®","AnaGain®","Copper Tripeptide","L-Carnitine"],
+    how:"Apply to clean, dry scalp at night. Massage gently. Do not rinse. Use regularly as advised.",
+    features:["Hairiline® supports hair density and follicular vitality","AnaGain® stimulates growth pathways and prolongs anagen","Copper Tripeptide enhances follicular repair signalling","L-Carnitine supports mitochondrial energy metabolism","Non-sticky, fast-absorbing formula"],
+    emoji:"🌙", img:null }
+];
+
+const fmt = n => `₹${n.toLocaleString('en-IN')}`;
+
+/* ── Scroll reveal hook ── */
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.rv,.rv-scale');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+/* ── Counter hook ── */
+function useCounter(target, active) {
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    if (!active || typeof target !== 'number') return;
+    let start = null;
+    const dur = 1600;
+    const tick = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / dur, 1);
+      const e = p < .5 ? 2*p*p : -1+(4-2*p)*p;
+      setVal(Math.floor(e * target));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, [active, target]);
+  return val;
+}
+
+/* ── StatCounter ── */
+function StatCounter({ value, suffix='', label }) {
+  const ref = useRef();
+  const [active, setActive] = useState(false);
+  const isNum = typeof value === 'number';
+  const count = useCounter(isNum ? value : 0, active);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setActive(true); io.disconnect(); } }, { threshold: 0.5 });
+    if (ref.current) io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div className="stat-item" ref={ref}>
+      <span className="stat-num">{isNum ? (active ? count : 0) : value}{suffix}</span>
+      <span className="stat-label">{label}</span>
+    </div>
+  );
+}
+
+/* ── Toast ── */
+function Toast({ msg, show }) {
+  return <div className={`toast${show?' show':''}`}><span>✓</span>{msg}</div>;
+}
+
+/* ── Cart Drawer ── */
+function CartDrawer({ open, onClose, cart, onQty, onRemove }) {
+  const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  return (
+    <>
+      <div className={`cart-overlay${open?' open':''}`} onClick={onClose}/>
+      <div className={`cart-drawer${open?' open':''}`}>
+        <div className="cart-hdr">
+          <h3>Your Cart ({count} item{count!==1?'s':''})</h3>
+          <button className="cart-x" onClick={onClose}>✕</button>
+        </div>
+        <div className="cart-body">
+          {cart.length===0
+            ? <div className="cart-empty"><span className="cart-empty-ico">🛒</span><p>Your cart is empty</p><small style={{color:'var(--muted)',fontSize:'.82rem'}}>Add a product to get started</small></div>
+            : cart.map(item=>(
+              <div className="cart-item" key={item.id}>
+                <div className="cart-item-img">{item.emoji}</div>
+                <div className="cart-item-info">
+                  <div className="cart-item-name">{item.name}</div>
+                  <div className="cart-item-price">{fmt(item.price)}</div>
+                  <div className="cart-item-row">
+                    <div className="qty-wrap">
+                      <button className="qty-btn" onClick={()=>onQty(item.id,item.qty-1)}>−</button>
+                      <span className="qty-val">{item.qty}</span>
+                      <button className="qty-btn" onClick={()=>onQty(item.id,item.qty+1)}>+</button>
+                    </div>
+                    <button className="cart-rm" onClick={()=>onRemove(item.id)}>Remove</button>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+        <div className="cart-ftr">
+          <div className="cart-sub"><span>Subtotal</span><span>{fmt(total)}</span></div>
+          <button className="cart-checkout" onClick={()=>alert('Checkout coming soon!')}>Proceed to Checkout →</button>
+          <button className="cart-cont" onClick={onClose}>Continue Shopping</button>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* ── Nav ── */
+function Nav({ page, onNav, cartCount, onCartOpen }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const lightPages = ['home','about','science'];
+  const forceScroll = !lightPages.includes(page);
+
+  useEffect(()=>{
+    const h = ()=>setScrolled(window.scrollY>40);
+    window.addEventListener('scroll',h,{passive:true});
+    return ()=>window.removeEventListener('scroll',h);
+  },[]);
+
+  // Reset scroll appearance and close mobile menu on page change
+  useEffect(()=>{
+    if(!forceScroll) setScrolled(false);
+    setMobileOpen(false);
+  },[page]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(()=>{
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return ()=>{ document.body.style.overflow = ''; };
+  },[mobileOpen]);
+
+  const cls = (scrolled||forceScroll||mobileOpen)?'scrolled':'';
+
+  const handleNav = k => { onNav(k); setMobileOpen(false); };
+
+  return (
+    <>
+      <nav className={cls}>
+        <a className="nav-logo" onClick={()=>handleNav('home')}>
+          <div><div className="nav-logo-text">MitoNourish™</div><div className="nav-logo-sub">by RD Science · Leaders in Trichology</div></div>
+        </a>
+        <ul className="nav-links">
+          {[['home','Home'],['science','The Science'],['shop','Shop'],['about','About']].map(([k,l])=>(
+            <li key={k}><a onClick={()=>handleNav(k)} className={page===k?'act':''}>{l}</a></li>
+          ))}
+        </ul>
+        <div className="nav-actions">
+          <button className="nav-cart" onClick={onCartOpen}>
+            🛒{cartCount>0&&<span className="cart-badge">{cartCount}</span>}
+          </button>
+          <button className="nav-cta" onClick={()=>handleNav('shop')}>Shop Now</button>
+          <button className={`hamburger${mobileOpen?' open':''}`} onClick={()=>setMobileOpen(o=>!o)} aria-label="Toggle menu">
+            <span/><span/><span/>
+          </button>
+        </div>
+      </nav>
+      <div className={`mobile-menu${mobileOpen?' open':''}`}>
+        {[['home','Home'],['science','The Science'],['shop','Shop'],['about','About']].map(([k,l])=>(
+          <a key={k} className={`mobile-link${page===k?' act':''}`} onClick={()=>handleNav(k)}>{l}</a>
+        ))}
+        <button className="mobile-cta" onClick={()=>handleNav('shop')}>Shop Now →</button>
+      </div>
+    </>
+  );
+}
+
+/* ── Marquee ── */
+function Marquee() {
+  const items = ["MITOCHONDRIA-TARGETED","DERMATOLOGIST FORMULATED","NON-HORMONAL","MICROBIOME-CONSCIOUS","CLINICALLY INSPIRED","SCIENCE-LED"];
+  const doubled = [...items,...items];
+  return (
+    <div className="mq-bar">
+      <div className="mq-inner">
+        {doubled.map((t,i)=><span key={i} className="mq-item">{t}<span className="mq-sep">◆</span></span>)}
+      </div>
+    </div>
+  );
+}
+
+/* ── Product Modal ── */
+function Modal({ product, onClose, onAdd }) {
+  if (!product) return null;
+  return (
+    <div className="modal-ov open" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="modal">
+        <div className="modal-img">
+          {product.img
+            ? <img src={`assets/${product.img}`} alt={product.name} onError={e=>{e.target.style.display='none';e.target.parentElement.innerHTML+=`<span style="font-size:7rem">${product.emoji}</span>`;}}/>
+            : <span>{product.emoji}</span>
+          }
+        </div>
+        <div className="modal-body">
+          <button className="modal-x" onClick={onClose}>✕</button>
+          <div className="modal-cat">{product.category}</div>
+          <div className="modal-name">{product.name}</div>
+          <div className="modal-tl">{product.tagline}</div>
+          <div className="modal-price">{fmt(product.price)}</div>
+          <div className="modal-how"><h4>How to Use</h4><p>{product.how}</p></div>
+          <div className="modal-desc">{product.desc}</div>
+          <div className="modal-feats">
+            <h4>Key Benefits</h4>
+            {product.features.map((f,i)=><div key={i} className="modal-feat">{f}</div>)}
+          </div>
+          <button className="modal-add" onClick={()=>{onAdd(product);onClose();}}>Add to Cart — {fmt(product.price)}</button>
+          <p className="modal-disc">This product is a nutraceutical/cosmetic. Not a medicine.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ── Footer ── */
+function Footer({ onNav }) {
+  return (
+    <footer>
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <h3>MitoNourish by RD Science™</h3>
+          <p>Dermatologist-designed trichology formulations targeting follicular energy, scalp microbiome, and cellular resilience.</p>
+          <div className="footer-social">{['📷','▶️','💼'].map((ico,i)=><div key={i} className="soc-btn">{ico}</div>)}</div>
+        </div>
+        <div className="footer-col">
+          <h4>Navigation</h4>
+          {[['home','Home'],['about','About Us'],['science','The Science'],['shop','Shop']].map(([k,l])=><a key={k} onClick={()=>onNav(k)}>{l}</a>)}
+        </div>
+        <div className="footer-col">
+          <h4>Products</h4>
+          {PRODUCTS.map(p=><a key={p.id} onClick={()=>onNav('shop')}>{p.name}</a>)}
+        </div>
+        <div className="footer-col">
+          <h4>Support</h4>
+          {['Find a Dermatologist','How to Use','FAQ','Contact Us'].map(l=><a key={l}>{l}</a>)}
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© 2026 MitoNourish by RD Science™. All rights reserved.</span>
+        <span>Developed by Dr. Rachita Dhurat | Leaders in Trichology</span>
+      </div>
+    </footer>
+  );
+}
+
+/* ── Home ── */
+function Home({ onNav, onAdd, onModal }) {
+  useReveal();
+  return (
+    <div>
+      <section className="hero">
+        <div className="hero-orb" style={{top:'-20%',right:'-10%',width:'680px',height:'680px'}}/>
+        <div className="hero-orb" style={{bottom:'-25%',left:'-8%',width:'480px',height:'480px',animationDelay:'-3s'}}/>
+        <div className="hero-content">
+          <div className="hero-badge ha1"><span className="hero-dot"/>India's First Mitochondria-Targeted Hair Science</div>
+          <h1 className="ha2">Hair Science at the<br/><em>Cellular Level</em></h1>
+          <p className="hero-desc ha3">Dermatologist-formulated solutions targeting the root cause of hair loss — follicular energy, scalp microbiome, and cellular resilience.</p>
+          <div className="hero-btns ha4">
+            <button className="btn-primary" onClick={()=>onNav('shop')}>Explore Products →</button>
+            <button className="btn-ghost" onClick={()=>onNav('science')}>Our Science</button>
+          </div>
+          <div className="hero-stats ha5">
+            <StatCounter value={4} label="Targeted Products"/>
+            <StatCounter value={20} suffix="+" label="Years Clinical Exp."/>
+            <StatCounter value="1st" label="Mito-Hair Nutraceutical"/>
+          </div>
+        </div>
+      </section>
+
+      <Marquee/>
+
+      <section className="section">
+        <div className="rv"><div className="sec-tag">Why MitoNourish by RD Science™</div></div>
+        <div className="rv d1"><h2 className="sec-title">Designed by a Clinician.<br/>Built for Real Results.</h2></div>
+        <div className="rv d2"><p className="sec-sub">Every product starts with a clinical question — not a trend. We address the pathways most hair brands overlook.</p></div>
+        <div className="feat-grid">
+          {[
+            ['⚡','Follicular Energy','Hair follicles are among the most energy-demanding cells in the body. We target mitochondrial metabolism directly.'],
+            ['🧬','Scalp Microbiome','Subtle microbial imbalance contributes to chronic inflammation and shedding — even without visible dandruff.'],
+            ['🧪','Mechanism-Based','No guesswork. Each formulation targets a specific biological pathway backed by trichological science.'],
+            ['🛡️','Safe for Long-Term','Non-hormonal, non-invasive. Designed to complement medical treatments without interference.'],
+          ].map(([ico,h,t],i)=>(
+            <div key={i} className={`feat-card rv d${i+1}`}>
+              <div className="feat-ico">{ico}</div>
+              <h3>{h}</h3><p>{t}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section prods-section">
+        <div className="rv"><div className="sec-tag">Our Products</div></div>
+        <div className="rv d1"><h2 className="sec-title">The Complete Trichology System</h2></div>
+        <div className="rv d2"><p className="sec-sub">Four precision-formulated products targeting hair health from inside out.</p></div>
+        <div className="prods-row">
+          {PRODUCTS.map((p,i)=>(
+            <div key={p.id} className={`prod-card rv d${i+1}`} onClick={()=>onModal(p)}>
+              <div className="prod-img">
+                {p.img?<img src={`assets/${p.img}`} alt={p.name} onError={e=>{e.target.style.display='none';e.target.parentElement.innerHTML+=`<span style="font-size:4rem">${p.emoji}</span>`;}}/>:<span style={{fontSize:'4rem'}}>{p.emoji}</span>}
+                <div className="prod-badge">{p.badge}</div>
+              </div>
+              <div className="prod-info">
+                <div className="prod-name">{p.name}</div>
+                <div className="prod-desc">{p.desc.substring(0,82)}…</div>
+                <div className="prod-footer">
+                  <div className="prod-price">{fmt(p.price)}</div>
+                  <button className="add-btn" onClick={e=>{e.stopPropagation();onAdd(p);}}>Add +</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{textAlign:'center',marginTop:'42px'}}>
+          <button className="btn-primary" style={{background:'var(--royal)',color:'white'}} onClick={()=>onNav('shop')}>View All Products →</button>
+        </div>
+      </section>
+
+      <section className="section testi-section">
+        <div className="rv"><div className="sec-tag">What Patients Say</div></div>
+        <div className="rv d1"><h2 className="sec-title">Trusted by Thousands</h2></div>
+        <div className="testi-grid">
+          {[
+            {i:'P',n:'Priya M.',t:'Mumbai · Hair Thinning',q:"After 6 months on Mitoroot tablets alongside my dermatologist's treatment, my hair shedding has reduced significantly. I finally feel hopeful."},
+            {i:'A',n:'Ananya R.',t:'Delhi · Diffuse Thinning',q:"The night serum is incredible — non-sticky, absorbs fast, and I noticed less breakage within the first month. Worth every rupee."},
+            {i:'R',n:'Rajan K.',t:'Bangalore · Sensitive Scalp',q:"My dermatologist recommended the microbiome shampoo. My scalp feels calm and less itchy. The science behind it is what won me over."},
+          ].map((x,i)=>(
+            <div key={i} className={`testi-card rv d${i+1}`}>
+              <div className="stars">★★★★★</div>
+              <p className="testi-text">"{x.q}"</p>
+              <div className="testi-author">
+                <div className="author-av">{x.i}</div>
+                <div><div className="author-name">{x.n}</div><div className="author-tag">{x.t}</div></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="cta-banner">
+        <h2 className="rv">Start Your Science-Led Hair Journey</h2>
+        <p className="rv d1">Dermatologist-designed. Mechanism-driven. Built for people who've tried everything else.</p>
+        <button className="btn-primary rv d2" onClick={()=>onNav('shop')}>Shop the System →</button>
+      </div>
+    </div>
+  );
+}
+
+/* ── Shop ── */
+function Shop({ onAdd, onModal }) {
+  const [filter, setFilter] = useState('all');
+  const [wishlist, setWishlist] = useState([]);
+  useReveal();
+  const filtered = filter==='all'?PRODUCTS:PRODUCTS.filter(p=>p.type===filter);
+  const toggleWish = id=>setWishlist(w=>w.includes(id)?w.filter(x=>x!==id):[...w,id]);
+  return (
+    <div>
+      <div className="shop-hero">
+        <div className="sec-tag" style={{color:'rgba(255,255,255,.7)'}}>The Full Range</div>
+        <h1>Shop MitoNourish by RD Science™</h1>
+        <p>Four precision-formulated products — each targeting a distinct pathway in hair health.</p>
+      </div>
+      <div className="shop-ctrl">
+        <div className="filter-grp">
+          <span className="filter-lbl">Filter:</span>
+          {[['all','All Products'],['tablet','Nutraceuticals'],['topical','Topical Care'],['serum','Serums']].map(([v,l])=>(
+            <button key={v} className={`filter-btn${filter===v?' act':''}`} onClick={()=>setFilter(v)}>{l}</button>
+          ))}
+        </div>
+        <span className="results-ct">{filtered.length} product{filtered.length!==1?'s':''}</span>
+      </div>
+      <div className="shop-grid">
+        {filtered.map((p,i)=>(
+          <div key={p.id} className={`shop-card rv d${(i%4)+1}`}>
+            <div className="shop-card-img" onClick={()=>onModal(p)}>
+              {p.img
+                ? <img src={`assets/${p.img}`} alt={p.name} onError={e=>{e.target.outerHTML=`<span class="emoji">${p.emoji}</span>`;}}/>
+                : <span className="emoji">{p.emoji}</span>
+              }
+              <div className="shop-badge">{p.badge}</div>
+              <button className={`wish-btn${wishlist.includes(p.id)?' active':''}`} onClick={e=>{e.stopPropagation();toggleWish(p.id);}}>
+                {wishlist.includes(p.id)?'♥':'♡'}
+              </button>
+            </div>
+            <div className="shop-card-body">
+              <div className="shop-cat">{p.category}</div>
+              <div className="shop-name">{p.name}</div>
+              <div className="shop-tl">{p.tagline}</div>
+              <div className="ing-tags">{p.ingredients.slice(0,3).map(t=><span key={t} className="ing-tag">{t}</span>)}</div>
+              <div className="shop-footer">
+                <div className="shop-price">
+                  <span className="shop-price-main">{fmt(p.price)}</span>
+                  <span className="shop-price-orig">{fmt(p.origPrice)}</span>
+                </div>
+                <button className="shop-add" onClick={()=>onAdd(p)}>🛒 Add</button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── About ── */
+function About({ onNav }) {
+  useReveal();
+  return (
+    <div>
+      <div className="about-hero">
+        <div className="sec-tag" style={{color:'rgba(255,255,255,.5)',justifyContent:'center'}}>Our Story</div>
+        <h1 className="ha1">A Dermatologist Who Asked Why</h1>
+        <p className="ha2">Thousands of patients doing everything right — yet the shedding continued. That clinical gap gave birth to MitoNourish by RD Science™.</p>
+      </div>
+      <div className="about-grid">
+        <div className="about-img-box rv-scale"><img src="assets/Doctor Rachita Photo.png" alt="Dr. Rachita Dhurat"/></div>
+        <div className="about-content">
+          <div className="rv"><div className="sec-tag">The Founder</div></div>
+          <h2 className="rv d1">Dr. Rachita Dhurat — India's Pioneer in Clinical Trichology</h2>
+          <p className="rv d2">When I began my journey in dermatology, I never imagined how many conversations would start with the same quiet sentence: <em>"Doctor, my hair is falling."</em></p>
+          <p className="rv d3">Over the years, thousands of patients came to me with hair fall and progressive thinning — anxious, frustrated, and confused. Many had tried multiple treatments. Yet the shedding continued.</p>
+          <p className="rv d4">MitoNourish by RD Science™ was born from that clinical reflection — not as a cosmetic brand, but as an extension of everyday dermatology practice.</p>
+          <div className="about-stats rv">
+            {[['20+','Years Experience'],['10K+','Patients Treated'],['4','Innovations']].map(([n,l])=>(
+              <div key={l}><span className="a-stat-num">{n}</span><span className="a-stat-lbl">{l}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="pillars-sec">
+        <h2 className="rv">We Believe Hair Science Must Be</h2>
+        <div className="pillars-grid">
+          {[
+            ['🔬','Mechanism-Driven','Every product targets a specific biological pathway — not a trend or marketing angle.'],
+            ['⚡','Mitochondria-Focused','Follicular energy is the root of hair health. We address it at the cellular level.'],
+            ['👩‍⚕️','Dermatologist-Created','Formulated by a clinical trichologist — not a contract manufacturer following briefs.'],
+            ['📊','Science-Led','No miracle claims. No trend chasing. Clarity over hype — always.'],
+          ].map(([ico,h,t],i)=>(
+            <div key={i} className={`pillar rv d${i+1}`}>
+              <div className="pillar-ico">{ico}</div>
+              <h3>{h}</h3><p>{t}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="quote-sec">
+        <div className="quote-mark rv">"</div>
+        <blockquote className="quote-body rv d1">
+          Our real differentiator is not a tablet, a shampoo, or a serum. It is this: a dermatologist thinking scientifically before speaking commercially. MitoNourish by RD Science™ is built for individuals who value informed care — and for professionals who believe that integrity in formulation matters.
+          <cite className="quote-cite">— Dr. Rachita Dhurat, Founder, MitoNourish by RD Science™</cite>
+        </blockquote>
+      </div>
+      <div className="cta-banner">
+        <h2>Experience the Difference</h2>
+        <p>Science-led trichology formulations designed to address what standard treatments miss.</p>
+        <button className="btn-primary" onClick={()=>onNav('shop')}>Explore the Range →</button>
+      </div>
+    </div>
+  );
+}
+
+/* ── Science ── */
+function Science({ onNav }) {
+  useReveal();
+  return (
+    <div>
+      <div className="sci-hero">
+        <div className="sec-tag" style={{color:'rgba(147,181,245,.8)',justifyContent:'center'}}>The Foundation</div>
+        <h1 className="ha1">Hair Science at the<br/><em>Mitochondrial Level</em></h1>
+        <p className="ha2">Understanding why standard hair treatments leave a gap — and how we fill it with precision biology.</p>
+      </div>
+      <div className="section" style={{background:'white'}}>
+        <div className="rv"><div className="sec-tag">Core Science</div></div>
+        <div className="rv d1"><h2 className="sec-title">The Three Pillars of Follicular Health</h2></div>
+        <div className="sci-grid">
+          {[
+            ['01','Mitochondrial Energy Metabolism','Hair follicles are among the most metabolically active cells in the human body. When mitochondrial function is impaired — due to stress, oxidative damage, or nutritional gaps — follicular energy drops and shedding increases. Mitoroot™ directly addresses this pathway with L-Carnitine and bioactive co-factors.'],
+            ['02','Scalp Microbiome Balance','Subtle dysbiosis of the scalp microbiome can trigger chronic low-grade inflammation — even without dandruff or itching. This silent inflammation quietly contributes to progressive thinning. Our Scalp Microbiome Shampoo supports this environment with a microbiome-conscious cleansing system.'],
+            ['03','Neurogenic & Stress-Induced Shedding','Psychological and physiological stress triggers neurogenic signalling that prematurely pushes hair follicles into telogen phase. Adaptogens like Bacopa monnieri and Magnesium L-Threonate modulate this pathway — reducing stress-induced shedding without hormonal intervention.'],
+          ].map(([n,h,t],i)=>(
+            <div key={i} className={`sci-card rv d${i+1}`}>
+              <div className="sci-num">{n}</div><h3>{h}</h3><p>{t}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="pathway-sec">
+        <h2 className="rv">The Hair Loss Pathway We Target</h2>
+        <div className="pathway">
+          {[['😰','Trigger','Stress, nutritional deficit, hormonal signal'],['⚡','Energy Drop','Mitochondrial dysfunction in follicle cells'],['🔥','Inflammation','Oxidative stress, scalp microbiome disruption'],['💧','Shedding','Premature telogen entry, miniaturization'],['💙','MitoNourish by RD Science™','Intervenes at every stage of this pathway']].map(([ico,h,t],i)=>(
+            <React.Fragment key={i}>
+              {i>0&&<div className="pathway-arr">→</div>}
+              <div className={`pathway-step${i===4?' rd-step':''} rv d${i+1}`}>
+                <div className="pathway-ico">{ico}</div>
+                <h4>{h}</h4><p>{t}</p>
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+      <section className="section" style={{background:'white'}}>
+        <div className="rv"><div className="sec-tag">Key Actives</div></div>
+        <div className="rv d1"><h2 className="sec-title">Ingredients Backed by Science</h2></div>
+        <div className="feat-grid">
+          {[
+            ['💊','L-Carnitine 500mg','Transports fatty acids into mitochondria for energy production. Clinically studied for hair loss — directly fuels follicular metabolism.'],
+            ['🌿','Bacopa Monnieri','Adaptogen targeting neurogenic shedding pathways. Reduces stress-induced telogen effluvium through neuro-protective mechanisms.'],
+            ['🔷','Copper Tripeptide','Biomimetic peptide that enhances follicular repair signalling, promotes anagen phase and supports hair density regeneration.'],
+            ['🌱','AnaGain® & Hairiline®','Proprietary certified actives in our R3 Night Serum — clinically validated to stimulate hair growth signals and extend the anagen phase.'],
+          ].map(([ico,h,t],i)=>(
+            <div key={i} className={`feat-card rv d${i+1}`}>
+              <div className="feat-ico">{ico}</div><h3>{h}</h3><p>{t}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <div className="cta-banner">
+        <h2>Science You Can Trust. Results You Can Feel.</h2>
+        <p>Each product is formulated with clinical precision — not marketing ambition.</p>
+        <button className="btn-primary" onClick={()=>onNav('shop')}>Shop the Science →</button>
+      </div>
+    </div>
+  );
+}
+
+/* ── App ── */
+function App() {
+  const [page, setPage] = useState('home');
+  const [cart, setCart] = useState([]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [modal, setModal] = useState(null);
+  const [toast, setToast] = useState({msg:'',show:false});
+  const toastRef = useRef();
+
+  const nav = p => { setPage(p); window.scrollTo({top:0,behavior:'smooth'}); };
+
+  const showToast = msg => {
+    setToast({msg,show:true});
+    clearTimeout(toastRef.current);
+    toastRef.current = setTimeout(()=>setToast(t=>({...t,show:false})),3000);
+  };
+
+  const addToCart = p => {
+    setCart(prev=>{
+      const ex = prev.find(i=>i.id===p.id);
+      if (ex) return prev.map(i=>i.id===p.id?{...i,qty:i.qty+1}:i);
+      return [...prev,{...p,qty:1}];
+    });
+    showToast(`${p.name} added to cart`);
+  };
+
+  const updateQty = (id,qty) => {
+    if (qty<1){setCart(p=>p.filter(i=>i.id!==id));return;}
+    setCart(p=>p.map(i=>i.id===id?{...i,qty}:i));
+  };
+
+  const removeItem = id => setCart(p=>p.filter(i=>i.id!==id));
+  const cartCount = cart.reduce((s,i)=>s+i.qty,0);
+
+  const pages = {home:Home,shop:Shop,about:About,science:Science};
+  const Page = pages[page];
+
+  return (
+    <>
+      <Nav page={page} onNav={nav} cartCount={cartCount} onCartOpen={()=>setCartOpen(true)}/>
+      <CartDrawer open={cartOpen} onClose={()=>setCartOpen(false)} cart={cart} onQty={updateQty} onRemove={removeItem}/>
+      {modal&&<Modal product={modal} onClose={()=>setModal(null)} onAdd={addToCart}/>}
+      <Toast msg={toast.msg} show={toast.show}/>
+      <div className="page">
+        <Page onNav={nav} onAdd={addToCart} onModal={setModal}/>
+        <Footer onNav={nav}/>
+      </div>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
